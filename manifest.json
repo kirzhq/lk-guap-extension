@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "ГУАП: мои задания",
-  "description": "Показывает задания pro.guap.ru аккуратным списком по предметам: можно скрывать ненужные работы, помечать их цветом и исправлять номера.",
-  "version": "2.1.2",
+  "description": "Группирует задания pro.guap.ru по предметам и добавляет таймер лекций в LMS ГУАП.",
+  "version": "2.2.0",
   "permissions": ["storage"],
   "content_scripts": [
     {
@@ -10,6 +10,11 @@
       "js": ["content.js"],
       "css": ["content.css"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["https://lms.guap.ru/mod/lesson/view.php*"],
+      "js": ["lesson.js"],
+      "run_at": "document_idle"
     }
   ]
 }

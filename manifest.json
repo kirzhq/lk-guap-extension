@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ГУАП: мои задания",
   "description": "Группирует задания pro.guap.ru по предметам и добавляет таймер лекций в LMS ГУАП.",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "permissions": ["storage"],
   "content_scripts": [
     {
@@ -12,7 +12,7 @@
       "run_at": "document_start"
     },
     {
-      "matches": ["https://lms.guap.ru/mod/lesson/view.php*"],
+      "matches": ["https://lms.guap.ru/mod/lesson/view.php*", "https://lms.guap.ru/course/view.php*"],
       "js": ["lesson.js"],
       "run_at": "document_idle"
     }
